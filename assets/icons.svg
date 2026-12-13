@@ -15,4 +15,5 @@
   <symbol id="acadie" viewBox="0 0 24 24"><path d="M2 19 12 3l10 16M7 19l5-8 5 8"/></symbol>
   <symbol id="terminal" viewBox="0 0 24 24"><path d="m3 5 7 7-7 7m10 0h8"/></symbol>
   <symbol id="languages" viewBox="0 0 24 24"><path d="M2 5h13M8 2v3m4 0c-1 5-5 9-9 11m2-8q2 4 6 6m1 7 5-12 5 12m-8-4h6"/></symbol>
+  <symbol id="library" viewBox="0 0 24 24"><path d="M3 4v16m4-16v16m5-13v13m4-16 5 16"/></symbol>
 </svg>
