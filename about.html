@@ -1,524 +1,697 @@
-<!DOCTYPE html>
-<html lang="en" data-lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <script>
-        (function () {
-            var lang = localStorage.getItem('portfolio-lang') ||
-                (navigator.language && navigator.language.startsWith('fr') ? 'fr' : 'en');
-            document.documentElement.lang = lang;
-            document.documentElement.setAttribute('data-lang', lang);
-        })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="About Hadrien Gayap - AI Research Engineer, Bio, Education, Experience, Leadership & Awards">
-    <meta name="author" content="Hadrien Gayap">
-    <title>About | Hadrien Gayap</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-    <link rel="stylesheet" href="styles.css">
-</head>
-
-<body>
-    <div class="window-frame" id="window-frame">
-        <!-- Title Bar -->
-        <div class="titlebar">
-            <div class="traffic-lights">
-                <button class="traffic-light tl-close" id="tl-close" aria-label="Close"></button>
-                <button class="traffic-light tl-minimize" id="tl-minimize" aria-label="Minimize"></button>
-                <button class="traffic-light tl-maximize" id="tl-maximize" aria-label="Maximize"></button>
-            </div>
-            <div class="titlebar-title">hadriengayap.io/about</div>
-        </div>
-
-        <!-- Navigation -->
-        <nav class="nav-bar">
-            <button class="nav-toggle-btn" id="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
-            <div class="nav-links" id="nav-links">
-                <a href="index.html" class="nav-link" data-i18n="nav.home">home</a>
-                <span class="nav-separator">|</span>
-                <a href="research.html" class="nav-link" data-i18n="nav.research">research</a>
-                <span class="nav-separator">|</span>
-                <a href="about.html" class="nav-link active" data-i18n="nav.about">about</a>
-            </div>
-            <button class="lang-toggle" id="lang-toggle" aria-label="Switch language">
-                <span class="lang-label lang-en">FR</span>
-                <span class="lang-label lang-fr">EN</span>
-            </button>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-en="About and contact | Hadrien Gayap">Parcours et contact | Hadrien Gayap</title>
+    <meta
+      name="description"
+      content="Formation, expérience professionnelle, projets communautaires, bourses et coordonnées de Hadrien Gayap, à Moncton."
+      data-en-content="Education, experience, community work, awards and contact information for Hadrien Gayap in Moncton."
+    />
+    <meta name="author" content="Hadrien Gayap" />
+    <link rel="canonical" href="https://gth-ai.github.io/hadriengayap.github.io/about.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://gth-ai.github.io/hadriengayap.github.io/about.html" />
+    <meta property="og:title" content="Parcours et contact | Hadrien Gayap" />
+    <meta
+      property="og:description"
+      content="Formation, expérience professionnelle, projets communautaires, bourses et coordonnées de Hadrien Gayap, à Moncton."
+    />
+    <meta
+      property="og:image"
+      content="https://gth-ai.github.io/hadriengayap.github.io/assets/hadrien-gayap.jpg"
+    />
+    <meta property="og:image:alt" content="Hadrien Gayap" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=20261213" />
+    <script src="i18n.js?v=20261213"></script>
+    <script src="script.js?v=20261213" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main" data-en="Skip to content">Aller au contenu</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a href="index.html" class="monogram" aria-label="HG. Hadrien Gayap">HG<span>.</span></a>
+        <nav id="navigation" aria-label="Navigation principale" data-en-label="Main navigation">
+          <a href="index.html" data-en="Home">Accueil</a>
+          <a href="research.html" data-en="Research">Recherche</a>
+          <a href="index.html#projects" data-en="Projects">Projets</a>
+          <a href="about.html" aria-current="page" data-en="About">Parcours</a>
+          <a class="menu-contact" href="about.html#contact" data-en="Contact me">Me contacter</a>
         </nav>
-
-        <!-- Window Body -->
-        <div class="window-body" id="window-body">
-            <!-- Main Content -->
-            <main class="main-content">
-                <!-- About Intro -->
-                <h1 class="section-heading" data-i18n="about.title">About Me</h1>
-                <div class="about-intro">
-                    <p class="lead" data-i18n="about.lead">I am a Master's and Computer Engineer specialized in Artificial Intelligence and Bioinformatics through research. Self-taught with strong work autonomy and self-discipline to tackle major challenges.</p>
-                    <p data-i18n="about.paragraph2">I have developed visionary leadership over the years, capable of inspiring and mobilizing teams around ambitious goals. This ability allows me to anticipate social and technological challenges, propose innovative solutions, and guide complex projects to success while fostering collaboration and alignment of efforts.</p>
-                </div>
-
-                <!-- Skills -->
-                <div class="featured-section">
-                    <h2 class="section-heading" data-i18n="about.skills.title">Skills & Expertise</h2>
-                    <div class="skills-grid">
-                        <div class="skill-category">
-                            <h3 data-i18n="about.skills.languages">Languages</h3>
-                            <ul>
-                                <li data-i18n="about.skills.lang.french">French (Native)</li>
-                                <li data-i18n="about.skills.lang.english">English (Fluent)</li>
-                            </ul>
-                        </div>
-                        <div class="skill-category">
-                            <h3 data-i18n="about.skills.programming">Programming</h3>
-                            <ul>
-                                <li>Pytorch</li>
-                                <li>MLX</li>
-                            </ul>
-                        </div>
-                        <div class="skill-category">
-                            <h3 data-i18n="about.skills.expertise">Expertise</h3>
-                            <ul>
-                                <li data-i18n="about.skills.llm">Large Language Models</li>
-                                <li data-i18n="about.skills.dl">Deep Learning</li>
-                                <li data-i18n="about.skills.ml">Machine Learning</li>
-                                <li data-i18n="about.skills.bioinfo">Bioinformatics</li>
-                                <li data-i18n="about.skills.compeng">Computer Engineering</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Education -->
-                <div class="education-section">
-                    <button class="about-section-toggle" aria-expanded="true" onclick="toggleSection(this)">
-                        <h2 class="section-heading" data-i18n="about.education">Education</h2>
-                        <span class="toggle-icon">+</span>
-                    </button>
-                    <div class="collapsible-content expanded">
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-content">
-                                <span class="timeline-date" data-i18n="about.edu.phd.date">2025 - 2028</span>
-                                <h4 data-i18n="about.edu.phd.title">PhD in Applied Sciences</h4>
-                                <p data-i18n="about.edu.phd.spec">Specialization in AI for Biology</p>
-                                <p class="institution">Universit&eacute; de Moncton, Canada</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-content">
-                                <span class="timeline-date" data-i18n="about.edu.msc.date">2022 - 2025</span>
-                                <h4 data-i18n="about.edu.msc.title">Master's in Computer Science</h4>
-                                <p data-i18n="about.edu.msc.spec">Specialization in Artificial Intelligence</p>
-                                <p class="institution">Universit&eacute; de Moncton, Canada</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-content">
-                                <span class="timeline-date" data-i18n="about.edu.meng.date">2019 - 2022</span>
-                                <h4 data-i18n="about.edu.meng.title">Master's in Computer Engineering</h4>
-                                <p data-i18n="about.edu.meng.spec">Specialization in Data Science</p>
-                                <p class="institution">ESPRIT, Tunisia</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-content">
-                                <span class="timeline-date" data-i18n="about.edu.prep.date">2016 - 2019</span>
-                                <h4 data-i18n="about.edu.prep.title">Engineering Preparatory Class</h4>
-                                <p class="institution">IUC, Cameroon</p>
-                            </div>
-                        </div>
-                    </div>
-                    </div>
-                </div>
-
-                <!-- Experience -->
-                <div class="experience-section">
-                    <button class="about-section-toggle" aria-expanded="false" onclick="toggleSection(this)">
-                        <h2 class="section-heading" data-i18n="exp.title">Professional Experience</h2>
-                        <span class="toggle-icon">+</span>
-                    </button>
-                    <div class="collapsible-content expanded">
-
-                    <div class="exp-item">
-                        <span class="exp-date" data-i18n="exp.0.date">February 2026 - Present</span>
-                        <h3 data-i18n="exp.0.role">AI Research Engineer</h3>
-                        <h4 data-i18n="exp.0.org">Lexa Intelligence (Frontier Security)</h4>
-                        <ul><li data-i18n="exp.0.b1">R&D team member developing AI solutions for frontier security</li></ul>
-                        <div class="tech-tags"><span>AI Research</span><span>Security</span><span>R&D</span></div>
-                    </div>
-
-                    <div class="exp-item">
-                        <span class="exp-date" data-i18n="exp.1.date">May 2023 - February 2026</span>
-                        <h3 data-i18n="exp.1.role">AI & Computer Science Specialist</h3>
-                        <h4 data-i18n="exp.1.org">Atlantic Institute for Cancer Research, Moncton, Canada</h4>
-                        <ul>
-                            <li data-i18n="exp.1.b1">Lead Developer of LIMS for Pan-Atlantic TerryFox Cancer Project</li>
-                            <li data-i18n="exp.1.b2">Data and compute server management</li>
-                            <li data-i18n="exp.1.b3">Data science and analysis</li>
-                            <li data-i18n="exp.1.b4">Development of AI models for cancer detection in DNA sequences</li>
-                        </ul>
-                        <div class="tech-tags"><span>Python</span><span>Deep Learning</span><span>Bioinformatics</span><span>LIMS</span></div>
-                    </div>
-
-                    <div class="exp-item">
-                        <span class="exp-date" data-i18n="exp.2.date">May 2025 - Present</span>
-                        <h3 data-i18n="exp.2.role">AI Research Professional</h3>
-                        <h4 data-i18n="exp.2.org">Embedded Intelligent and Autonomous Systems (EMBIA), Moncton, Canada</h4>
-                        <ul>
-                            <li data-i18n="exp.2.b1">Lead of Mentorship Program</li>
-                            <li data-i18n="exp.2.b2">AI model development for computer vision</li>
-                            <li data-i18n="exp.2.b3">Deep learning research for cancer detection</li>
-                        </ul>
-                        <div class="tech-tags"><span>Computer Vision</span><span>Deep Learning</span><span>Mentorship</span></div>
-                    </div>
-
-                    <div class="exp-item">
-                        <span class="exp-date" data-i18n="exp.3.date">January 2023 - May 2025</span>
-                        <h3 data-i18n="exp.3.role">Research Assistant - Artificial Intelligence</h3>
-                        <h4 data-i18n="exp.3.org">Perception, Robotics and Intelligent Machine (PRIME), UMoncton, Canada</h4>
-                        <ul><li data-i18n="exp.3.b1">Development of AI for medical diagnosis</li></ul>
-                        <div class="tech-tags"><span>Medical AI</span><span>Machine Learning</span></div>
-                    </div>
-
-                    <div class="exp-item">
-                        <span class="exp-date" data-i18n="exp.4.date">May 2023 - April 2024</span>
-                        <h3 data-i18n="exp.4.role">Research Assistant - Bioinformatics & AI</h3>
-                        <h4 data-i18n="exp.4.org">New Brunswick Centre for Precision Medicine, Canada</h4>
-                        <ul>
-                            <li data-i18n="exp.4.b1">Combined RNA sequencing (RNA-seq) with low-coverage whole genome sequencing for detecting clinically relevant molecular biomarkers in leukemia</li>
-                            <li data-i18n="exp.4.b2">Redefinition of tumor mutational burden measurement using ICGC database</li>
-                        </ul>
-                        <div class="tech-tags"><span>RNA-seq</span><span>WGS</span><span>Biomarkers</span></div>
-                    </div>
-
-                    <div class="exp-item">
-                        <span class="exp-date" data-i18n="exp.5.date">January - July 2022</span>
-                        <h3 data-i18n="exp.5.role">Research Assistant - Internship</h3>
-                        <h4 data-i18n="exp.5.org">ESPRIT-Tech, Tunisia</h4>
-                        <ul><li data-i18n="exp.5.b1">Stroke prediction using AI</li></ul>
-                        <div class="tech-tags"><span>Predictive Modeling</span><span>Healthcare AI</span></div>
-                    </div>
-
-                    <div class="exp-item">
-                        <span class="exp-date" data-i18n="exp.6.date">June - August 2021</span>
-                        <h3 data-i18n="exp.6.role">Research Student - Engineering Internship</h3>
-                        <h4 data-i18n="exp.6.org">ESPRIT-Tech, Tunisia</h4>
-                        <ul>
-                            <li data-i18n="exp.6.b1">Epilepsy prediction using AI</li>
-                            <li data-i18n="exp.6.b2">Analysis of EEG channel contributions for intelligent prediction</li>
-                        </ul>
-                        <div class="tech-tags"><span>EEG Analysis</span><span>Neural Networks</span></div>
-                    </div>
-                    </div>
-                </div>
-
-                <!-- Leadership -->
-                <div class="featured-section">
-                    <button class="about-section-toggle" aria-expanded="false" onclick="toggleSection(this)">
-                        <h2 class="section-heading" data-i18n="leadership.title">Leadership & Community Engagement</h2>
-                        <span class="toggle-icon">+</span>
-                    </button>
-                    <div class="collapsible-content expanded">
-                    <div class="leadership-grid">
-                        <div class="leadership-card featured">
-                            <div class="card-icon">&#127963;&#65039;</div>
-                            <h3 data-i18n="leadership.1.role">Vice-President</h3>
-                            <h4 data-i18n="leadership.1.org">Provincial Council of People of African Descent of NB</h4>
-                            <span class="date" data-i18n="leadership.1.date">January 2025 - Present</span>
-                            <ul>
-                                <li data-i18n="leadership.1.b1">Official spokesperson and public face of the organization</li>
-                                <li data-i18n="leadership.1.b2">Strategic leadership and mission implementation</li>
-                                <li data-i18n="leadership.1.b3">Advocacy with governments and institutions</li>
-                            </ul>
-                        </div>
-                        <div class="leadership-card">
-                            <div class="card-icon">&#129309;</div>
-                            <h3 data-i18n="leadership.2.role">Volunteer Leader</h3>
-                            <h4 data-i18n="leadership.2.org">Development & Peace, Canada</h4>
-                            <span class="date" data-i18n="leadership.2.date">January 2023 - Present</span>
-                            <ul>
-                                <li data-i18n="leadership.2.b1">Lead francophone youth division at Universit&eacute; de Moncton</li>
-                                <li data-i18n="leadership.2.b2">Working towards a world of justice and peace</li>
-                            </ul>
-                        </div>
-                        <div class="leadership-card">
-                            <div class="card-icon">&#127918;</div>
-                            <h3 data-i18n="leadership.3.role">Volunteer Manager</h3>
-                            <h4 data-i18n="leadership.3.org">E-Sport Hall, Universit&eacute; de Moncton</h4>
-                            <span class="date" data-i18n="leadership.3.date">September 2024 - Present</span>
-                            <ul>
-                                <li data-i18n="leadership.3.b1">Volunteer management and coordination</li>
-                                <li data-i18n="leadership.3.b2">Service schedule planning</li>
-                                <li data-i18n="leadership.3.b3">Facility maintenance</li>
-                            </ul>
-                        </div>
-                        <div class="leadership-card">
-                            <div class="card-icon">&#128499;&#65039;</div>
-                            <h3 data-i18n="leadership.4.role">IT Specialist</h3>
-                            <h4 data-i18n="leadership.4.org">Provincial Election Campaign, Moncton-Est</h4>
-                            <span class="date" data-i18n="leadership.4.date">June - October 2024</span>
-                            <ul>
-                                <li data-i18n="leadership.4.b1">Digital communication plan implementation</li>
-                                <li data-i18n="leadership.4.b2">Candidate calendar management</li>
-                                <li data-i18n="leadership.4.b3">Voter database management</li>
-                            </ul>
-                        </div>
-                        <div class="leadership-card">
-                            <div class="card-icon">&#127758;</div>
-                            <h3 data-i18n="leadership.5.role">Coordinator</h3>
-                            <h4 data-i18n="leadership.5.org">REFACAM Association - Cameroon Families of Greater Moncton</h4>
-                            <span class="date" data-i18n="leadership.5.date">December 2023 - May 2024</span>
-                            <ul>
-                                <li data-i18n="leadership.5.b1">Collaboration with other city associations</li>
-                                <li data-i18n="leadership.5.b2">Parish outreach and awareness</li>
-                            </ul>
-                        </div>
-                        <div class="leadership-card">
-                            <div class="card-icon">&#9962;</div>
-                            <h3 data-i18n="leadership.6.role">Volunteer</h3>
-                            <h4 data-i18n="leadership.6.org">Archdiocese of Moncton</h4>
-                            <span class="date" data-i18n="leadership.6.date">February 2023 - Present</span>
-                            <ul>
-                                <li data-i18n="leadership.6.b1">Website redesign project engineer</li>
-                                <li data-i18n="leadership.6.b2">Catechesis coordinator</li>
-                                <li data-i18n="leadership.6.b3">Knights of Columbus member</li>
-                                <li data-i18n="leadership.6.b4">Sunday liturgy coordinator</li>
-                            </ul>
-                        </div>
-                        <div class="leadership-card">
-                            <div class="card-icon">&#127891;</div>
-                            <h3 data-i18n="leadership.7.role">Student Ambassador</h3>
-                            <h4 data-i18n="leadership.7.org">ESPRIT, Tunisia</h4>
-                            <span class="date" data-i18n="leadership.7.date">2021 - 2022</span>
-                            <ul>
-                                <li data-i18n="leadership.7.b1">Student representative at Honoris United Universities</li>
-                                <li data-i18n="leadership.7.b2">International student welcome and support</li>
-                            </ul>
-                        </div>
-                        <div class="leadership-card">
-                            <div class="card-icon">&#128218;</div>
-                            <h3 data-i18n="leadership.8.role">Scientific Council Member</h3>
-                            <h4 data-i18n="leadership.8.org">ESPRIT, Tunisia</h4>
-                            <span class="date" data-i18n="leadership.8.date">2020 - 2021</span>
-                            <ul>
-                                <li data-i18n="leadership.8.b1">Review of academic programs and research</li>
-                                <li data-i18n="leadership.8.b2">Faculty career development consultation</li>
-                            </ul>
-                        </div>
-                    </div>
-                    </div>
-                </div>
-
-                <!-- Awards -->
-                <div class="featured-section">
-                    <button class="about-section-toggle" aria-expanded="false" onclick="toggleSection(this)">
-                        <h2 class="section-heading" data-i18n="awards.title">Awards & Recognition</h2>
-                        <span class="toggle-icon">+</span>
-                    </button>
-                    <div class="collapsible-content expanded">
-                    <div class="awards-summary">
-                        <div class="total-funding">
-                            <span class="funding-amount">$28,750+</span>
-                            <span class="funding-label" data-i18n="awards.totalLabel">Total Scholarships & Awards</span>
-                        </div>
-                    </div>
-                    <div class="awards-grid">
-                        <div class="award-card">
-                            <div class="award-year">2025</div>
-                            <h3 data-i18n="awards.1.name">CCG Leadership Scholarship</h3>
-                            <p class="award-org" data-i18n="awards.1.org">CCGoodwin Consulting</p>
-                            <span class="award-amount">$1,000</span>
-                        </div>
-                        <div class="award-card">
-                            <div class="award-year">2025</div>
-                            <h3 data-i18n="awards.2.name">L'alUMni Leadership Scholarship</h3>
-                            <p class="award-org" data-i18n="awards.2.org">Meloche Monnex Insurance</p>
-                            <span class="award-amount">$2,500</span>
-                        </div>
-                        <div class="award-card">
-                            <div class="award-year">2025</div>
-                            <h3 data-i18n="awards.3.name">Study Scholarship</h3>
-                            <p class="award-org" data-i18n="awards.3.org">Knights of Columbus, Moncton</p>
-                            <span class="award-amount">$500</span>
-                        </div>
-                        <div class="award-card featured">
-                            <div class="award-year">2024</div>
-                            <h3 data-i18n="awards.4.name">Prof. Moulay Akhloufi Research Scholarship</h3>
-                            <p class="award-org" data-i18n="awards.4.org">Universit&eacute; de Moncton</p>
-                            <span class="award-amount">$8,000</span>
-                        </div>
-                        <div class="award-card">
-                            <div class="award-year">2024</div>
-                            <h3 data-i18n="awards.5.name">Dr. Denis Prud'homme & AIEECUM Leadership Scholarship</h3>
-                            <p class="award-org" data-i18n="awards.5.org">Universit&eacute; de Moncton</p>
-                            <span class="award-amount">$1,000</span>
-                        </div>
-                        <div class="award-card">
-                            <div class="award-year">2023</div>
-                            <h3 data-i18n="awards.6.name">Excellence Scholarship</h3>
-                            <p class="award-org" data-i18n="awards.6.org">CAFI - Government of New Brunswick</p>
-                            <span class="award-amount">$250</span>
-                            <p class="award-note" data-i18n="awards.6.note">International Student Retention Program</p>
-                        </div>
-                        <div class="award-card">
-                            <div class="award-year">2022</div>
-                            <h3 data-i18n="awards.7.name">NDA Excellence Scholarship</h3>
-                            <p class="award-org" data-i18n="awards.7.org">Notre Dame d'Acadie Parish</p>
-                            <span class="award-amount">$500</span>
-                        </div>
-                        <div class="award-card featured">
-                            <div class="award-year">2022</div>
-                            <h3 data-i18n="awards.8.name">Research Grant</h3>
-                            <p class="award-org" data-i18n="awards.8.org">Research Assistant with Prof. Moulay Akhloufi</p>
-                            <span class="award-amount">$16,000</span>
-                        </div>
-                        <div class="award-card competition">
-                            <div class="award-year">2021</div>
-                            <h3 data-i18n="awards.9.name">Finalist - Project Gala</h3>
-                            <p class="award-org" data-i18n="awards.9.org">ESPRIT, Tunisia - Data Science Category</p>
-                            <p class="award-note" data-i18n="awards.9.note">Intelligent platform for epilepsy treatment support</p>
-                        </div>
-                        <div class="award-card competition">
-                            <div class="award-year">2018</div>
-                            <h3 data-i18n="awards.10.name">Finalist - GETEC Competition</h3>
-                            <p class="award-org" data-i18n="awards.10.org">Ministry of Higher Education, Cameroon</p>
-                            <p class="award-note" data-i18n="awards.10.note">App facilitating telecom operator services access</p>
-                        </div>
-                    </div>
-                    </div>
-                </div>
-
-                <!-- Affiliations -->
-                <div class="affiliations">
-                    <h2 class="section-heading" data-i18n="affiliations.title">Professional Affiliations</h2>
-                    <div class="affiliation-list">
-                        <div class="affiliation-item">
-                            <h4 data-i18n="affil.1.name">Institute of Electrical and Electronics Engineers (IEEE)</h4>
-                            <span data-i18n="affil.1.detail">Member, September 2021 - Present</span>
-                        </div>
-                        <div class="affiliation-item">
-                            <h4 data-i18n="affil.2.name">Intel Corporation</h4>
-                            <span data-i18n="affil.2.detail">oneAPI Student Ambassador, September 2023 - Present</span>
-                        </div>
-                        <div class="affiliation-item">
-                            <h4 data-i18n="affil.3.name">Canadian Respiratory Research Network</h4>
-                            <span data-i18n="affil.3.detail">Research Trainee, September 2023 - Present</span>
-                        </div>
-                        <div class="affiliation-item">
-                            <h4 data-i18n="affil.4.name">Tunisian Order of Engineers</h4>
-                            <span data-i18n="affil.4.detail">Computer Engineer, July 2022 - Present</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Contact -->
-                <div class="contact-section" id="contact">
-                    <h2 class="section-heading" data-i18n="contact.title">Get In Touch</h2>
-                    <div class="contact-grid">
-                        <div class="contact-info">
-                            <h3 data-i18n="contact.info.title">Contact Information</h3>
-                            <div class="contact-item">
-                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                                <div>
-                                    <strong data-i18n="contact.location.label">Location</strong>
-                                    <p data-i18n="contact.location.value">Moncton, New Brunswick, Canada</p>
-                                </div>
-                            </div>
-                            <div class="contact-item">
-                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                                <div>
-                                    <strong data-i18n="contact.email.label">Email</strong>
-                                    <p><a href="mailto:gthadrien111@gmail.com">gthadrien111@gmail.com</a></p>
-                                </div>
-                            </div>
-                        </div>
-                        <div>
-                            <h3 style="font-family: var(--font-mono); font-size: 0.9rem; color: var(--text-primary); margin-bottom: 1rem;" data-i18n="contact.form.title">Send a Message</h3>
-                            <form class="contact-form" id="contact-form">
-                                <div class="form-group">
-                                    <label for="name" data-i18n="contact.form.name">Name</label>
-                                    <input type="text" id="name" name="name" required>
-                                </div>
-                                <div class="form-group">
-                                    <label for="email" data-i18n="contact.form.email">Email</label>
-                                    <input type="email" id="email" name="email" required>
-                                </div>
-                                <div class="form-group">
-                                    <label for="subject" data-i18n="contact.form.subject">Subject</label>
-                                    <input type="text" id="subject" name="subject" required>
-                                </div>
-                                <div class="form-group">
-                                    <label for="message" data-i18n="contact.form.message">Message</label>
-                                    <textarea id="message" name="message" rows="5" required></textarea>
-                                </div>
-                                <button type="submit" class="btn btn-primary" data-i18n="contact.form.submit">Send Message</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </main>
-
-            <!-- Sidebar -->
-            <aside class="sidebar">
-                <div class="sidebar-profile">
-                    <img src="assets/profile.jpg" alt="Hadrien Gayap" class="sidebar-profile-img">
-                    <div class="sidebar-profile-name">Hadrien Gayap</div>
-                    <div class="sidebar-profile-role" data-i18n="sidebar.role">AI Research Engineer</div>
-                    <div class="sidebar-social">
-                        <a href="mailto:gthadrien111@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
-                        <a href="https://linkedin.com/in/hadriengayap" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
-                        <a href="https://github.com/gth-ai" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg></a>
-                    </div>
-                </div>
-
-                <div class="sidebar-section">
-                    <h3 class="sidebar-title" data-i18n="sidebar.recentPubs">Recent Publications</h3>
-                    <div id="sidebar-publications"></div>
-                </div>
-
-                <div class="sidebar-section">
-                    <h3 class="sidebar-title" data-i18n="sidebar.quickLinks">Quick Links</h3>
-                    <a href="index.html" class="sidebar-pub">
-                        <div class="sidebar-pub-title" data-i18n="nav.home">Home</div>
-                        <div class="sidebar-pub-meta" data-i18n="sidebar.backHome">Back to home page</div>
-                    </a>
-                    <a href="research.html" class="sidebar-pub">
-                        <div class="sidebar-pub-title" data-i18n="sidebar.allPubs">All Publications</div>
-                        <div class="sidebar-pub-meta" data-i18n="sidebar.journalsConf">Journals, Conferences & Workshops</div>
-                    </a>
-                </div>
-            </aside>
+        <div class="tools">
+          <div class="languages" role="group" aria-label="Langue" data-en-label="Language">
+            <button type="button" lang="fr" aria-label="FR (Français)" aria-pressed="true">FR</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" lang="en" aria-label="EN (English)" aria-pressed="false">EN</button>
+          </div>
+          <button
+            class="theme"
+            type="button"
+            aria-label="Mode sombre"
+            data-en-label="Dark mode"
+            aria-pressed="false"
+          >
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sun"></use></svg>
+          </button>
+          <a class="button dark" href="about.html#contact">
+            <span data-en="Contact me">Me contacter</span>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#diagonal"></use></svg>
+          </a>
+          <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"></use></svg>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg>
+          </button>
         </div>
-
-        <!-- Closed message -->
-        <div class="closed-message" id="closed-message">
-            <h2 data-i18n="closed.title">Process terminated.</h2>
-            <p data-i18n="closed.message">hadriengayap.io has stopped running. Would you like to restart?</p>
-            <button id="restart-btn" data-i18n="closed.restart">Restart</button>
-        </div>
-
-        <!-- Footer -->
-        <footer class="window-footer">
-            <div class="footer-left" data-i18n="footer.copyright">&copy; 2026 Hadrien Gayap</div>
-            <div class="footer-center">
-                <a href="mailto:gthadrien111@gmail.com"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> <span data-i18n="footer.email">Email</span></a>
-                <a href="https://linkedin.com/in/hadriengayap" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn</a>
-                <a href="https://github.com/gth-ai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg> GitHub</a>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap bio">
+        <section class="about-intro">
+          <div>
+            <h1 data-en="About me">Mon parcours</h1>
+            <p
+              data-en="I’m Hadrien Gayap, a computer engineer and PhD student in applied sciences at Université de Moncton. I study how AI can help interpret medical images, brain signals and genetic data."
+            >
+              Je suis Hadrien Gayap, ingénieur de formation et doctorant en sciences appliquées à l’Université
+              de Moncton. Je m’intéresse à la façon dont l’IA peut aider à interpréter des images médicales, des
+              signaux cérébraux et des données génétiques.
+            </p>
+            <p
+              data-en="I studied in Cameroon and Tunisia before moving to New Brunswick to continue my research. I founded Acadie Intelligent in Moncton in 2025. I also mentor students and volunteer with local organizations."
+            >
+              J’ai étudié au Cameroun et en Tunisie avant de poursuivre mes recherches au Nouveau-Brunswick.
+              C’est à Moncton que j’ai fondé Acadie Intelligent en 2025. J’y consacre aussi du temps au mentorat
+              et à la vie associative.
+            </p>
+            <a class="more" href="research.html">
+              <span data-en="Explore my research">Explorer mes recherches</span>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg>
+            </a>
+          </div>
+          <img
+            src="assets/hadrien-gayap.jpg"
+            width="968"
+            height="968"
+            alt="Hadrien Gayap"
+            fetchpriority="high"
+          />
+        </section>
+        <div class="cv">
+          <details open>
+            <summary>
+              <h2>
+                <span data-en="Education">Formation</span>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>
+              </h2>
+            </summary>
+            <div class="records">
+              <div class="record">
+                <div class="dates"><span data-en="Since 2025">Depuis 2025</span></div>
+                <div>
+                  <h3><span data-en="PhD in Applied Sciences">Doctorat en sciences appliquées</span></h3>
+                  <p>Université de Moncton, Canada</p>
+                  <p data-en="AI for biology, expected completion in 2028">
+                    IA appliquée à la biologie, fin prévue en 2028
+                  </p>
+                </div>
+              </div>
+              <div class="record">
+                <div class="dates"><span>2022 – 2025</span></div>
+                <div>
+                  <h3><span data-en="Master’s in Computer Science">Maîtrise en informatique</span></h3>
+                  <p>Université de Moncton, Canada</p>
+                  <p data-en="Specialization in Artificial Intelligence">
+                    Spécialisation en intelligence artificielle
+                  </p>
+                </div>
+              </div>
+              <div class="record">
+                <div class="dates"><span>2019 – 2022</span></div>
+                <div>
+                  <h3>
+                    <span data-en="Engineering degree in computer science">
+                      Diplôme d’ingénieur en informatique
+                    </span>
+                  </h3>
+                  <p data-en="ESPRIT, Tunisia">ESPRIT, Tunisie</p>
+                  <p data-en="Specialization in Data Science">Spécialisation en science des données</p>
+                </div>
+              </div>
+              <div class="record">
+                <div class="dates"><span>2016 – 2019</span></div>
+                <div>
+                  <h3>
+                    <span data-en="Engineering Preparatory Class">Classe préparatoire en ingénierie</span>
+                  </h3>
+                  <p data-en="IUC, Cameroon">IUC, Cameroun</p>
+                </div>
+              </div>
             </div>
-            <div class="footer-right" data-i18n="footer.message">message me &rarr;</div>
-        </footer>
-    </div>
-
-    <script src="i18n.js"></script>
-    <script src="script.js"></script>
-</body>
+          </details>
+          <details>
+            <summary>
+              <h2>
+                <span data-en="Professional experience">Expérience professionnelle</span>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>
+              </h2>
+            </summary>
+            <div class="records">
+              <div class="record">
+                <div class="dates">
+                  <span data-en="February 2026 – Present">Février 2026 – aujourd’hui</span>
+                </div>
+                <div>
+                  <h3><span data-en="AI Research Engineer">Ingénieur de recherche en IA</span></h3>
+                  <p>Lexa Intelligence</p>
+                  <ul>
+                    <li data-en="Research and development in AI for border security.">
+                      Recherche et développement en IA pour la sécurité aux frontières.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="record">
+                <div class="dates"><span data-en="Since 2025">Depuis 2025</span></div>
+                <div>
+                  <h3><span data-en="Founder and CEO">Fondateur et PDG</span></h3>
+                  <p>Acadie Intelligent, Moncton, Canada</p>
+                  <ul>
+                    <li data-en="Leading a team spanning research, design and software development.">
+                      Direction d’une équipe de recherche, de conception visuelle et de développement logiciel.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="record">
+                <div class="dates"><span data-en="May 2025 – Present">Mai 2025 – aujourd’hui</span></div>
+                <div>
+                  <h3><span data-en="AI Research Professional">Professionnel de recherche en IA</span></h3>
+                  <p data-en="Embedded Intelligent and Autonomous Systems (EMBIA), Moncton, Canada">
+                    Systèmes embarqués intelligents et autonomes (EMBIA), Moncton, Canada
+                  </p>
+                  <ul>
+                    <li data-en="Mentorship program lead">Responsable du programme de mentorat</li>
+                    <li data-en="AI model development for computer vision">
+                      Développement de modèles d’IA pour la vision par ordinateur
+                    </li>
+                    <li data-en="Deep learning research for cancer detection">
+                      Recherche en apprentissage profond pour la détection du cancer
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="record">
+                <div class="dates"><span data-en="May 2023 – February 2026">Mai 2023 – février 2026</span></div>
+                <div>
+                  <h3>
+                    <span data-en="AI &amp; Computer Science Specialist">
+                      Spécialiste en IA et en informatique
+                    </span>
+                  </h3>
+                  <p data-en="Atlantic Institute for Cancer Research, Moncton, Canada">
+                    Institut atlantique de recherche sur le cancer, Moncton, Canada
+                  </p>
+                  <ul>
+                    <li
+                      data-en="Lead developer of the laboratory information management system for the Pan-Atlantic Terry Fox cancer project."
+                    >
+                      Développement du système de gestion de laboratoire pour le projet panatlantique Terry Fox
+                      sur le cancer.
+                    </li>
+                    <li data-en="Data and compute server management">
+                      Gestion des serveurs de données et de calcul
+                    </li>
+                    <li data-en="Data science and analysis">Science et analyse des données</li>
+                    <li data-en="Development of AI models for cancer detection in DNA sequences">
+                      Développement de modèles d’IA pour la détection du cancer dans les séquences ADN
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="record">
+                <div class="dates"><span data-en="January 2023 – May 2025">Janvier 2023 – Mai 2025</span></div>
+                <div>
+                  <h3>
+                    <span data-en="Research Assistant – Artificial Intelligence">
+                      Assistant de recherche – Intelligence artificielle
+                    </span>
+                  </h3>
+                  <p data-en="Perception, Robotics and Intelligent Machine (PRIME), UMoncton, Canada">
+                    Perception, Robotique et Machine Intelligente (PRIME), UMoncton, Canada
+                  </p>
+                  <ul>
+                    <li data-en="Development of AI for medical diagnosis">
+                      Développement de l’IA pour le diagnostic médical
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="record">
+                <div class="dates"><span data-en="May 2023 – April 2024">Mai 2023 – avril 2024</span></div>
+                <div>
+                  <h3>
+                    <span data-en="Research Assistant – Bioinformatics &amp; AI">
+                      Assistant de recherche – Bioinformatique et IA
+                    </span>
+                  </h3>
+                  <p data-en="New Brunswick Centre for Precision Medicine, Canada">
+                    Centre de médecine de précision du Nouveau-Brunswick, Canada
+                  </p>
+                  <ul>
+                    <li
+                      data-en="Combined RNA and low-coverage whole-genome sequencing to study leukemia biomarkers."
+                    >
+                      Analyse conjointe de données de séquençage de l’ARN et du génome entier pour étudier les
+                      biomarqueurs de la leucémie.
+                    </li>
+                    <li data-en="Redefinition of tumor mutational burden measurement using ICGC database">
+                      Redéfinition de la mesure de la charge mutationnelle tumorale à l’aide de la base de
+                      données ICGC
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="record">
+                <div class="dates"><span data-en="January – July 2022">Janvier – juillet 2022</span></div>
+                <div>
+                  <h3><span data-en="Research Assistant – Internship">Assistant de recherche – Stage</span></h3>
+                  <p data-en="ESPRIT-Tech, Tunisia">ESPRIT-Tech, Tunisie</p>
+                  <ul>
+                    <li data-en="Stroke prediction using AI">Prédiction des AVC à l’aide de l’IA</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="record">
+                <div class="dates"><span data-en="June – August 2021">Juin – août 2021</span></div>
+                <div>
+                  <h3>
+                    <span data-en="Research Student – Engineering Internship">
+                      Étudiant chercheur – Stage d’ingénierie
+                    </span>
+                  </h3>
+                  <p data-en="ESPRIT-Tech, Tunisia">ESPRIT-Tech, Tunisie</p>
+                  <ul>
+                    <li data-en="Epilepsy prediction using AI">Prédiction de l’épilepsie à l’aide de l’IA</li>
+                    <li data-en="Analysis of EEG channel contributions for intelligent prediction">
+                      Analyse des contributions des canaux EEG pour la prédiction intelligente
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <h2>
+                <span data-en="Skills and languages">Compétences et langues</span>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>
+              </h2>
+            </summary>
+            <div class="records">
+              <div class="affil">
+                <h3>Expertise</h3>
+                <p>
+                  <span data-en="Large Language Models">Grands modèles de langage</span>
+                  ,
+                  <span data-en="Deep Learning">Apprentissage profond</span>
+                  ,
+                  <span data-en="Machine Learning">Apprentissage automatique</span>
+                  ,
+                  <span data-en="Bioinformatics">Bioinformatique</span>
+                  ,
+                  <span data-en="Computer Engineering">Génie informatique</span>
+                </p>
+              </div>
+              <div class="affil">
+                <h3 data-en="Tools">Outils</h3>
+                <p>PyTorch, MLX</p>
+              </div>
+              <div class="affil">
+                <h3 data-en="Languages">Langues</h3>
+                <p>
+                  <span data-en="French (native)">Français (langue maternelle)</span>
+                  ,
+                  <span data-en="English (fluent)">Anglais (courant)</span>
+                </p>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <h2>
+                <span data-en="Community work">Engagement communautaire</span>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>
+              </h2>
+            </summary>
+            <div class="records">
+              <div class="record">
+                <div class="dates">
+                  <span data-en="January 2025 – Present">Janvier 2025 – aujourd’hui</span>
+                </div>
+                <div>
+                  <h3><span data-en="Vice-President">Vice-président</span></h3>
+                  <p data-en="Provincial Council of People of African Descent of NB">
+                    Conseil provincial des personnes d’ascendance africaine du N.-B.
+                  </p>
+                  <ul>
+                    <li data-en="Official spokesperson for the organization">
+                      Porte-parole officiel de l’organisation
+                    </li>
+                    <li data-en="Strategic leadership and mission implementation">
+                      Leadership stratégique et mise en œuvre de la mission
+                    </li>
+                    <li data-en="Advocacy with governments and institutions">
+                      Plaidoyer auprès des gouvernements et des institutions
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="record">
+                <div class="dates">
+                  <span data-en="January 2023 – Present">Janvier 2023 – aujourd’hui</span>
+                </div>
+                <div>
+                  <h3><span data-en="Volunteer Leader">Leader bénévole</span></h3>
+                  <p data-en="Development &amp; Peace, Canada">Développement et Paix, Canada</p>
+                  <ul>
+                    <li data-en="Leading the francophone youth group at Université de Moncton">
+                      Responsable de la division jeunesse francophone à l’Université de Moncton
+                    </li>
+                    <li data-en="Working towards a world of justice and peace">
+                      Œuvrer pour un monde de justice et de paix
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="record">
+                <div class="dates">
+                  <span data-en="September 2024 – Present">Septembre 2024 – aujourd’hui</span>
+                </div>
+                <div>
+                  <h3><span data-en="Volunteer Manager">Gestionnaire bénévole</span></h3>
+                  <p data-en="E-Sport Hall, Université de Moncton">Salle E-Sport, Université de Moncton</p>
+                  <ul>
+                    <li data-en="Volunteer management and coordination">
+                      Gestion et coordination des bénévoles
+                    </li>
+                    <li data-en="Service schedule planning">Planification des horaires de service</li>
+                    <li data-en="Facility maintenance">Entretien des installations</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="record">
+                <div class="dates"><span data-en="June – October 2024">Juin – octobre 2024</span></div>
+                <div>
+                  <h3><span data-en="IT Specialist">Spécialiste TI</span></h3>
+                  <p data-en="Provincial Election Campaign, Moncton-Est">
+                    Campagne électorale provinciale, Moncton-Est
+                  </p>
+                  <ul>
+                    <li data-en="Digital communication plan implementation">
+                      Mise en œuvre du plan de communication numérique
+                    </li>
+                    <li data-en="Candidate calendar management">Gestion du calendrier du candidat</li>
+                    <li data-en="Voter database management">Gestion de la base de données des électeurs</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="record">
+                <div class="dates">
+                  <span data-en="December 2023 – May 2024">Décembre 2023 – Mai 2024</span>
+                </div>
+                <div>
+                  <h3><span data-en="Coordinator">Coordonnateur</span></h3>
+                  <p data-en="REFACAM Association – Cameroon Families of Greater Moncton">
+                    Association REFACAM – Familles camerounaises du Grand Moncton
+                  </p>
+                  <ul>
+                    <li data-en="Collaboration with other city associations">
+                      Collaboration avec les autres associations de la ville
+                    </li>
+                    <li data-en="Parish outreach and awareness">Sensibilisation et rayonnement paroissial</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="record">
+                <div class="dates">
+                  <span data-en="February 2023 – Present">Février 2023 – aujourd’hui</span>
+                </div>
+                <div>
+                  <h3><span data-en="Volunteer">Bénévole</span></h3>
+                  <p data-en="Archdiocese of Moncton">Archidiocèse de Moncton</p>
+                  <ul>
+                    <li data-en="Website redesign project engineer">
+                      Ingénieur du projet de refonte du site web
+                    </li>
+                    <li data-en="Catechesis coordinator">Coordonnateur de catéchèse</li>
+                    <li data-en="Knights of Columbus member">Membre des Chevaliers de Colomb</li>
+                    <li data-en="Sunday liturgy coordinator">Coordonnateur de la liturgie dominicale</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="record">
+                <div class="dates"><span>2021 – 2022</span></div>
+                <div>
+                  <h3><span data-en="Student Ambassador">Ambassadeur étudiant</span></h3>
+                  <p data-en="ESPRIT, Tunisia">ESPRIT, Tunisie</p>
+                  <ul>
+                    <li data-en="Student representative at Honoris United Universities">
+                      Représentant étudiant à Honoris United Universities
+                    </li>
+                    <li data-en="International student welcome and support">
+                      Accueil et soutien des étudiants internationaux
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="record">
+                <div class="dates"><span>2020 – 2021</span></div>
+                <div>
+                  <h3><span data-en="Scientific Council Member">Membre du conseil scientifique</span></h3>
+                  <p data-en="ESPRIT, Tunisia">ESPRIT, Tunisie</p>
+                  <ul>
+                    <li data-en="Review of academic programs and research">
+                      Révision des programmes académiques et de la recherche
+                    </li>
+                    <li data-en="Faculty career development consultation">
+                      Consultation sur le développement de carrière du corps professoral
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <h2>
+                <span data-en="Awards and scholarships">Bourses et distinctions</span>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>
+              </h2>
+            </summary>
+            <div class="records">
+              <div class="record">
+                <div class="dates">2025</div>
+                <div>
+                  <h3><span data-en="CCG Leadership Scholarship">Bourse de leadership CCG</span></h3>
+                  <p>CCGoodwin Consulting</p>
+                </div>
+                <strong data-en="$1,000">1 000 $</strong>
+              </div>
+              <div class="record">
+                <div class="dates">2025</div>
+                <div>
+                  <h3><span data-en="L’alUMni Leadership Scholarship">Bourse de leadership l’alUMni</span></h3>
+                  <p data-en="Meloche Monnex Insurance">Assurance Meloche Monnex</p>
+                </div>
+                <strong data-en="$2,500">2 500 $</strong>
+              </div>
+              <div class="record">
+                <div class="dates">2025</div>
+                <div>
+                  <h3><span data-en="Study Scholarship">Bourse d’étude</span></h3>
+                  <p data-en="Knights of Columbus, Moncton">Chevaliers de Colomb, Moncton</p>
+                </div>
+                <strong data-en="$500">500 $</strong>
+              </div>
+              <div class="record">
+                <div class="dates">2024</div>
+                <div>
+                  <h3>
+                    <span data-en="Prof. Moulay Akhloufi Research Scholarship">
+                      Bourse de recherche Prof. Moulay Akhloufi
+                    </span>
+                  </h3>
+                  <p>Université de Moncton</p>
+                </div>
+                <strong data-en="$8,000">8 000 $</strong>
+              </div>
+              <div class="record">
+                <div class="dates">2024</div>
+                <div>
+                  <h3>
+                    <span data-en="Dr. Denis Prud’homme &amp; AIEECUM Leadership Scholarship">
+                      Bourse de leadership Dr. Denis Prud’homme et AIEECUM
+                    </span>
+                  </h3>
+                  <p>Université de Moncton</p>
+                </div>
+                <strong data-en="$1,000">1 000 $</strong>
+              </div>
+              <div class="record">
+                <div class="dates">2023</div>
+                <div>
+                  <h3><span data-en="Excellence Scholarship">Bourse d’excellence</span></h3>
+                  <p data-en="CAFI – Government of New Brunswick">CAFI – Gouvernement du Nouveau-Brunswick</p>
+                  <p data-en="International Student Retention Program">
+                    Programme de rétention des étudiants internationaux
+                  </p>
+                </div>
+                <strong data-en="$250">250 $</strong>
+              </div>
+              <div class="record">
+                <div class="dates">2022</div>
+                <div>
+                  <h3><span data-en="NDA Excellence Scholarship">Bourse d’excellence NDA</span></h3>
+                  <p data-en="Notre Dame d’Acadie Parish">Paroisse Notre-Dame d’Acadie</p>
+                </div>
+                <strong data-en="$500">500 $</strong>
+              </div>
+              <div class="record">
+                <div class="dates">2022</div>
+                <div>
+                  <h3><span data-en="Research Grant">Subvention de recherche</span></h3>
+                  <p data-en="Research Assistant with Prof. Moulay Akhloufi">
+                    Assistant de recherche avec Prof. Moulay Akhloufi
+                  </p>
+                </div>
+                <strong data-en="$16,000">16 000 $</strong>
+              </div>
+              <div class="record">
+                <div class="dates">2021</div>
+                <div>
+                  <h3><span data-en="Finalist – Project Gala">Finaliste – Gala des projets</span></h3>
+                  <p data-en="ESPRIT, Tunisia – Data Science Category">
+                    ESPRIT, Tunisie – Catégorie Science des données
+                  </p>
+                  <p data-en="Intelligent platform for epilepsy treatment support">
+                    Plateforme intelligente d’aide au traitement de l’épilepsie
+                  </p>
+                </div>
+              </div>
+              <div class="record">
+                <div class="dates">2018</div>
+                <div>
+                  <h3><span data-en="Finalist – GETEC Competition">Finaliste – Concours GETEC</span></h3>
+                  <p data-en="Ministry of Higher Education, Cameroon">
+                    Ministère de l’enseignement supérieur, Cameroun
+                  </p>
+                  <p data-en="App facilitating telecom operator services access">
+                    Application facilitant l’accès aux services des opérateurs télécom
+                  </p>
+                </div>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <h2>
+                <span>Affiliations</span>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>
+              </h2>
+            </summary>
+            <div class="records">
+              <div class="affil">
+                <h3>Institute of Electrical and Electronics Engineers (IEEE)</h3>
+                <p data-en="Member, September 2021 – Present">Membre, septembre 2021 – aujourd’hui</p>
+              </div>
+              <div class="affil">
+                <h3>Intel Corporation</h3>
+                <p data-en="oneAPI Student Ambassador, September 2023 – Present">
+                  Ambassadeur étudiant oneAPI, septembre 2023 – aujourd’hui
+                </p>
+              </div>
+              <div class="affil">
+                <h3 data-en="Canadian Respiratory Research Network">
+                  Réseau canadien de recherche respiratoire
+                </h3>
+                <p data-en="Research Trainee, September 2023 – Present">
+                  Stagiaire de recherche, septembre 2023 – aujourd’hui
+                </p>
+              </div>
+              <div class="affil">
+                <h3 data-en="Tunisian Order of Engineers">Ordre des ingénieurs de Tunisie</h3>
+                <p data-en="Computer Engineer, July 2022 – Present">
+                  Ingénieur en informatique, juillet 2022 – aujourd’hui
+                </p>
+              </div>
+            </div>
+          </details>
+        </div>
+        <section id="contact">
+          <div>
+            <h2 data-en="Contact me">Me contacter</h2>
+            <p data-en="Get in touch about a research project, a workshop or a potential collaboration.">
+              Pour discuter d’un projet de recherche, d’un atelier ou d’une collaboration, écrivez-moi.
+            </p>
+            <a class="email" href="mailto:gthadrien111@gmail.com">gthadrien111@gmail.com</a>
+            <div class="socials">
+              <a href="https://github.com/gth-ai" aria-label="GitHub">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/hadriengayap/" aria-label="LinkedIn">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#linkedin"></use></svg>
+              </a>
+            </div>
+          </div>
+          <form id="contact-form" action="mailto:gthadrien111@gmail.com" method="post" enctype="text/plain">
+            <label>
+              <span data-en="Name">Nom</span>
+              <input type="text" name="name" autocomplete="name" required />
+            </label>
+            <label>
+              <span data-en="Email">Courriel</span>
+              <input type="email" name="email" autocomplete="email" required />
+            </label>
+            <label>
+              <span data-en="Subject">Objet</span>
+              <input type="text" name="subject" required />
+            </label>
+            <label>
+              Message
+              <textarea name="message" rows="5" required></textarea>
+            </label>
+            <p data-en="Your email app will open with a draft for you to review and send.">
+              Votre application de courriel s’ouvrira avec le message. Vous pourrez le relire avant de
+              l’envoyer.
+            </p>
+            <button type="submit" class="button primary">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"></use></svg>
+              <span data-en="Open email draft">Préparer le courriel</span>
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <span>© 2026 Hadrien Gayap</span>
+        <a class="email" href="mailto:gthadrien111@gmail.com">gthadrien111@gmail.com</a>
+        <div class="socials">
+          <a href="https://github.com/gth-ai" aria-label="GitHub">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/hadriengayap/" aria-label="LinkedIn">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#linkedin"></use></svg>
+          </a>
+        </div>
+        <a class="to-top" href="#main" aria-label="Revenir en haut" data-en-label="Back to top">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#up"></use></svg>
+        </a>
+      </div>
+    </footer>
+  </body>
 </html>

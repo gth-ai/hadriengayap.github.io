@@ -1,170 +1,572 @@
-<!DOCTYPE html>
-<html lang="en" data-lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <script>
-        (function () {
-            var lang = localStorage.getItem('portfolio-lang') ||
-                (navigator.language && navigator.language.startsWith('fr') ? 'fr' : 'en');
-            document.documentElement.lang = lang;
-            document.documentElement.setAttribute('data-lang', lang);
-        })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Research & Publications - Hadrien Gayap - AI Research Engineer">
-    <meta name="author" content="Hadrien Gayap">
-    <title>Research | Hadrien Gayap</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-    <link rel="stylesheet" href="styles.css">
-</head>
-
-<body>
-    <div class="window-frame" id="window-frame">
-        <!-- Title Bar -->
-        <div class="titlebar">
-            <div class="traffic-lights">
-                <button class="traffic-light tl-close" id="tl-close" aria-label="Close"></button>
-                <button class="traffic-light tl-minimize" id="tl-minimize" aria-label="Minimize"></button>
-                <button class="traffic-light tl-maximize" id="tl-maximize" aria-label="Maximize"></button>
-            </div>
-            <div class="titlebar-title">hadriengayap.io/research</div>
-        </div>
-
-        <!-- Navigation -->
-        <nav class="nav-bar">
-            <button class="nav-toggle-btn" id="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
-            <div class="nav-links" id="nav-links">
-                <a href="index.html" class="nav-link" data-i18n="nav.home">home</a>
-                <span class="nav-separator">|</span>
-                <a href="research.html" class="nav-link active" data-i18n="nav.research">research</a>
-                <span class="nav-separator">|</span>
-                <a href="about.html" class="nav-link" data-i18n="nav.about">about</a>
-            </div>
-            <button class="lang-toggle" id="lang-toggle" aria-label="Switch language">
-                <span class="lang-label lang-en">FR</span>
-                <span class="lang-label lang-fr">EN</span>
-            </button>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-en="Research and publications | Hadrien Gayap">Recherche et publications | Hadrien Gayap</title>
+    <meta
+      name="description"
+      content="Articles scientifiques, conférences et ateliers de Hadrien Gayap en intelligence artificielle, imagerie médicale et bioinformatique."
+      data-en-content="Journal articles, conference contributions and workshops by Hadrien Gayap in AI, medical imaging and bioinformatics."
+    />
+    <meta name="author" content="Hadrien Gayap" />
+    <link rel="canonical" href="https://gth-ai.github.io/hadriengayap.github.io/research.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://gth-ai.github.io/hadriengayap.github.io/research.html" />
+    <meta property="og:title" content="Recherche et publications | Hadrien Gayap" />
+    <meta
+      property="og:description"
+      content="Articles scientifiques, conférences et ateliers de Hadrien Gayap en intelligence artificielle, imagerie médicale et bioinformatique."
+    />
+    <meta
+      property="og:image"
+      content="https://gth-ai.github.io/hadriengayap.github.io/assets/hadrien-gayap.jpg"
+    />
+    <meta property="og:image:alt" content="Hadrien Gayap" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=20261213" />
+    <script src="i18n.js?v=20261213"></script>
+    <script src="script.js?v=20261213" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main" data-en="Skip to content">Aller au contenu</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a href="index.html" class="monogram" aria-label="HG. Hadrien Gayap">HG<span>.</span></a>
+        <nav id="navigation" aria-label="Navigation principale" data-en-label="Main navigation">
+          <a href="index.html" data-en="Home">Accueil</a>
+          <a href="research.html" aria-current="page" data-en="Research">Recherche</a>
+          <a href="index.html#projects" data-en="Projects">Projets</a>
+          <a href="about.html" data-en="About">Parcours</a>
+          <a class="menu-contact" href="about.html#contact" data-en="Contact me">Me contacter</a>
         </nav>
-
-        <!-- Window Body -->
-        <div class="window-body" id="window-body">
-            <!-- Main Content -->
-            <main class="main-content">
-                <h1 class="section-heading" data-i18n="research.title">Research & Publications</h1>
-
-                <!-- Stats -->
-                <div class="research-stats">
-                    <div class="stat-card">
-                        <span class="stat-number" data-target="5">0</span>
-                        <span class="stat-label" data-i18n="research.stat.journals">Journal Articles</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="stat-number" data-target="9">0</span>
-                        <span class="stat-label" data-i18n="research.stat.conferences">Conferences</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="stat-number" data-target="14">0</span>
-                        <span class="stat-label" data-i18n="research.stat.workshops">Workshops</span>
-                    </div>
-                </div>
-
-                <!-- Filters -->
-                <div class="research-controls">
-                    <div class="search-bar">
-                        <input type="text" id="search-publications" placeholder="Search publications..." aria-label="Search publications" data-i18n-placeholder="research.search.placeholder">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                    </div>
-                    <div class="filters">
-                        <select id="filter-type" aria-label="Filter by type">
-                            <option value="all" data-i18n="research.filter.allTypes">All Types</option>
-                            <option value="journal" data-i18n="research.filter.journal">Journal Articles</option>
-                            <option value="conference" data-i18n="research.filter.conference">Conferences</option>
-                            <option value="workshop" data-i18n="research.filter.workshop">Workshops</option>
-                        </select>
-                        <select id="filter-presentation" aria-label="Filter by presentation type">
-                            <option value="all" data-i18n="research.filter.allPresentation">All Presentation Types</option>
-                            <option value="Poster" data-i18n="research.filter.poster">Poster</option>
-                            <option value="Oral Presentation" data-i18n="research.filter.oral">Oral Presentation</option>
-                            <option value="Presentation" data-i18n="research.filter.presentation">Presentation</option>
-                        </select>
-                        <select id="filter-year" aria-label="Filter by year">
-                            <option value="all" data-i18n="research.filter.allYears">All Years</option>
-                            <option value="2026">2026</option>
-                            <option value="2025">2025</option>
-                            <option value="2024">2024</option>
-                            <option value="2023">2023</option>
-                            <option value="2022">2022</option>
-                            <option value="2021">2021</option>
-                        </select>
-                        <select id="filter-status" aria-label="Filter by status">
-                            <option value="all" data-i18n="research.filter.allStatus">All Status</option>
-                            <option value="published" data-i18n="research.filter.published">Published</option>
-                            <option value="review" data-i18n="research.filter.review">In Review</option>
-                            <option value="accepted" data-i18n="research.filter.accepted">Accepted</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Publications List -->
-                <div id="publications-container" class="publications-list"></div>
-            </main>
-
-            <!-- Sidebar -->
-            <aside class="sidebar">
-                <div class="sidebar-profile">
-                    <img src="assets/profile.jpg" alt="Hadrien Gayap" class="sidebar-profile-img">
-                    <div class="sidebar-profile-name">Hadrien Gayap</div>
-                    <div class="sidebar-profile-role" data-i18n="sidebar.role">AI Research Engineer</div>
-                    <div class="sidebar-social">
-                        <a href="mailto:gthadrien111@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
-                        <a href="https://linkedin.com/in/hadriengayap" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
-                        <a href="https://github.com/gth-ai" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg></a>
-                    </div>
-                </div>
-
-                <div class="sidebar-section">
-                    <h3 class="sidebar-title" data-i18n="sidebar.quickLinks">Quick Links</h3>
-                    <a href="index.html" class="sidebar-pub">
-                        <div class="sidebar-pub-title" data-i18n="nav.home">Home</div>
-                        <div class="sidebar-pub-meta" data-i18n="sidebar.backHome">Back to home page</div>
-                    </a>
-                    <a href="about.html" class="sidebar-pub">
-                        <div class="sidebar-pub-title" data-i18n="sidebar.aboutMe">About Me</div>
-                        <div class="sidebar-pub-meta" data-i18n="sidebar.bioEdu">Bio, Education & Experience</div>
-                    </a>
-                    <a href="about.html#contact" class="sidebar-pub">
-                        <div class="sidebar-pub-title" data-i18n="sidebar.contact">Contact</div>
-                        <div class="sidebar-pub-meta" data-i18n="sidebar.getInTouch">Get in touch</div>
-                    </a>
-                </div>
-            </aside>
+        <div class="tools">
+          <div class="languages" role="group" aria-label="Langue" data-en-label="Language">
+            <button type="button" lang="fr" aria-label="FR (Français)" aria-pressed="true">FR</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" lang="en" aria-label="EN (English)" aria-pressed="false">EN</button>
+          </div>
+          <button
+            class="theme"
+            type="button"
+            aria-label="Mode sombre"
+            data-en-label="Dark mode"
+            aria-pressed="false"
+          >
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sun"></use></svg>
+          </button>
+          <a class="button dark" href="about.html#contact">
+            <span data-en="Contact me">Me contacter</span>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#diagonal"></use></svg>
+          </a>
+          <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"></use></svg>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg>
+          </button>
         </div>
-
-        <!-- Closed message -->
-        <div class="closed-message" id="closed-message">
-            <h2 data-i18n="closed.title">Process terminated.</h2>
-            <p data-i18n="closed.message">hadriengayap.io has stopped running. Would you like to restart?</p>
-            <button id="restart-btn" data-i18n="closed.restart">Restart</button>
-        </div>
-
-        <!-- Footer -->
-        <footer class="window-footer">
-            <div class="footer-left" data-i18n="footer.copyright">&copy; 2026 Hadrien Gayap</div>
-            <div class="footer-center">
-                <a href="mailto:gthadrien111@gmail.com"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> <span data-i18n="footer.email">Email</span></a>
-                <a href="https://linkedin.com/in/hadriengayap" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn</a>
-                <a href="https://github.com/gth-ai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg> GitHub</a>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap archive">
+        <h1 data-en="Research and publications">Recherche et publications</h1>
+        <form class="filters" role="search" hidden>
+          <div class="types" role="group" aria-label="Type de publication" data-en-label="Publication type">
+            <button type="button" data-type="all" aria-pressed="true">
+              <span data-en="All">Tout</span>
+              <span class="count"></span>
+            </button>
+            <button type="button" data-type="journal" aria-pressed="false">
+              <span data-en="Journals">Articles</span>
+              <span class="count"></span>
+            </button>
+            <button type="button" data-type="conference" aria-pressed="false">
+              <span data-en="Conferences">Conférences</span>
+              <span class="count"></span>
+            </button>
+            <button type="button" data-type="workshop" aria-pressed="false">
+              <span data-en="Workshops">Ateliers</span>
+              <span class="count"></span>
+            </button>
+          </div>
+          <div class="fields">
+            <label class="search">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search"></use></svg>
+              <input
+                type="search"
+                id="search-publications"
+                aria-label="Recherche"
+                data-en-label="Search"
+                placeholder="Titre, auteur, revue…"
+                data-en-placeholder="Title, author, journal…"
+              />
+            </label>
+            <select id="filter-year" aria-label="Année" data-en-label="Year">
+              <option value="" data-en="All years">Toutes les années</option>
+            </select>
+            <select id="filter-presentation" aria-label="Format" data-en-label="Format">
+              <option value="" data-en="All formats">Tous les formats</option>
+              <option value="Poster" data-en="Poster">Affiche</option>
+              <option value="Oral Presentation" data-en="Oral presentation">Présentation orale</option>
+              <option value="Presentation" data-en="Presentation">Présentation</option>
+              <option value="Paper" data-en="Conference paper">Actes de conférence</option>
+            </select>
+          </div>
+          <div class="results">
+            <output aria-live="polite"></output>
+            <button type="reset">
+              <span data-en="Reset filters">Réinitialiser</span>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg>
+            </button>
+          </div>
+        </form>
+        <p class="empty" hidden data-en="No matches. Try another keyword or reset the filters.">
+          Aucun résultat. Essayez un autre mot-clé ou réinitialisez les filtres.
+        </p>
+        <div id="publications-container">
+          <article data-type="journal" data-year="2026">
+            <div class="pub-meta">
+              <span data-en="Journal article">Article</span>
+              <span>2026</span>
             </div>
-            <div class="footer-right" data-i18n="footer.message">message me &rarr;</div>
-        </footer>
-    </div>
-
-    <script src="i18n.js"></script>
-    <script src="script.js"></script>
-</body>
+            <div>
+              <h2 lang="en">
+                <a href="https://doi.org/10.1016/j.bea.2026.100214" target="_blank" rel="noopener">
+                  Lung-Mamba: Lung nodule segmentation model optimized by Mamba’s selective state spaces
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#diagonal"></use></svg>
+                </a>
+              </h2>
+              <p>Hadrien T. Gayap, Moulay A. Akhloufi</p>
+              <p class="venue">Biomedical Engineering Advances, 11, 100214</p>
+            </div>
+          </article>
+          <article data-type="workshop" data-year="2026">
+            <div class="pub-meta">
+              <span data-en="Workshop">Atelier</span>
+              <span><span data-en="January 7, 2026">7 janvier 2026</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">
+                <a
+                  href="https://www.linkedin.com/posts/hadriengayap_cameroun-bir-ia-activity-7415101184639844352-0zZG"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  État de l’art de l’intelligence artificielle dans le domaine militaire
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#diagonal"></use></svg>
+                </a>
+              </h2>
+              <p>H. Gayap</p>
+              <p class="venue">Corps du Bataillon d’Intervention Rapide (BIR), HELIOS, Cameroun</p>
+            </div>
+          </article>
+          <article data-type="journal" data-year="2026">
+            <div class="pub-meta">
+              <span data-en="Journal article">Article</span>
+              <span>2026</span>
+            </div>
+            <div>
+              <h2 lang="en">
+                <a href="https://doi.org/10.1177/11769351251411074" target="_blank" rel="noopener">
+                  MGDB: A Novel Bioinformatics Quality Control Tool for Clinical Next-Generation Sequencing
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#diagonal"></use></svg>
+                </a>
+              </h2>
+              <p>Hadrien T. Gayap, Philippe-Pierre Robichaud, Nicolas Crapoulet, Eric P. Allain</p>
+              <p class="venue">Cancer Informatics, 25, 11769351251411074</p>
+            </div>
+          </article>
+          <article data-type="workshop" data-year="2025">
+            <div class="pub-meta">
+              <span data-en="Workshop">Atelier</span>
+              <span><span data-en="December 16, 2025">16 décembre 2025</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">
+                <a
+                  href="https://www.linkedin.com/posts/hadriengayap_intelligenceartificielle-santaez-deeplearning-activity-7424490871380922368-qQBp"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  L’intelligence artificielle en santé : présentation des travaux de recherche
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#diagonal"></use></svg>
+                </a>
+              </h2>
+              <p>H. Gayap</p>
+              <p class="venue">École Nationale Supérieure Polytechnique de Yaoundé, Cameroun</p>
+            </div>
+          </article>
+          <article data-type="conference" data-year="2025" data-format="Poster">
+            <div class="pub-meta">
+              <span data-en="Conference">Conférence</span>
+              <span><span data-en="July 19–24, 2025">19–24 juillet 2025</span></span>
+            </div>
+            <div>
+              <h2 lang="en">
+                Machine Learning-Enhanced Classification of IGHV Somatic Recombination Events Using Synthetic
+                and Real Sequencing Data
+              </h2>
+              <p>H. Gayap, Eric Allain, et al.</p>
+              <p class="venue">
+                International Society for Computational Biology (ISCB), Liverpool, United Kingdom ·
+                <span data-en="Poster">Affiche</span>
+              </p>
+            </div>
+          </article>
+          <article data-type="workshop" data-year="2025">
+            <div class="pub-meta">
+              <span data-en="Workshop">Atelier</span>
+              <span><span data-en="June 17, 2025">17 juin 2025</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">
+                Utilisation efficace et éthique de l’intelligence pour les étudiants et professionnels
+              </h2>
+              <p>H. Gayap</p>
+              <p class="venue">PREI, Université de Moncton</p>
+            </div>
+          </article>
+          <article data-type="conference" data-year="2025" data-format="Paper">
+            <div class="pub-meta">
+              <span data-en="Conference">Conférence</span>
+              <span>2025</span>
+            </div>
+            <div>
+              <h2 lang="en">
+                <a href="https://doi.org/10.1109/BioSMART66413.2025.11046100" target="_blank" rel="noopener">
+                  Optimizing Deep Learning Models for Real-Time Seizure Detection Based on Electroencephalogram
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#diagonal"></use></svg>
+                </a>
+              </h2>
+              <p>Hadrien Gayap, Moulay Akhloufi</p>
+              <p class="venue">
+                6th International Conference on Bio-engineering for Smart Technologies (BioSMART), IEEE, 1–4 ·
+                <span data-en="Conference paper">Actes de conférence</span>
+              </p>
+            </div>
+          </article>
+          <article data-type="workshop" data-year="2025">
+            <div class="pub-meta">
+              <span data-en="Workshop">Atelier</span>
+              <span><span data-en="April 2025">avril 2025</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">L’éthique en intelligence artificielle et la productivité pour les développeurs</h2>
+              <p>H. Gayap</p>
+              <p class="venue">CCNB, Dieppe, Canada</p>
+            </div>
+          </article>
+          <article data-type="conference" data-year="2025" data-format="Oral Presentation">
+            <div class="pub-meta">
+              <span data-en="Conference">Conférence</span>
+              <span><span data-en="March 28, 2025">28 mars 2025</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">
+                SALM: Un modèle unifié pour la segmentation des régions d’intérêt 2D et 3D en tomodensitométrie
+                pulmonaire à l’aide de transformateurs de vision
+              </h2>
+              <p>H. Gayap, M. A. Akhloufi</p>
+              <p class="venue">
+                Colloque pour jeunes chercheurs (CJCC), Moncton, Canada ·
+                <span data-en="Oral presentation">Présentation orale</span>
+              </p>
+            </div>
+          </article>
+          <article data-type="journal" data-year="2025">
+            <div class="pub-meta">
+              <span data-en="Journal article">Article</span>
+              <span>2025</span>
+            </div>
+            <div>
+              <h2 lang="en">
+                <a href="https://doi.org/10.3390/applbiosci4010011" target="_blank" rel="noopener">
+                  SALM: A Unified Model for 2D and 3D Region of Interest Segmentation in Lung CT Scans Using
+                  Vision Transformers
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#diagonal"></use></svg>
+                </a>
+              </h2>
+              <p>Hadrien T. Gayap, Moulay A. Akhloufi</p>
+              <p class="venue">Applied Biosciences, 4(1), 11</p>
+            </div>
+          </article>
+          <article data-type="conference" data-year="2024" data-format="Oral Presentation">
+            <div class="pub-meta">
+              <span data-en="Conference">Conférence</span>
+              <span><span data-en="November 14, 2024">14 novembre 2024</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">
+                Détection des crises d’épilepsie en temps réel à l’aide de l’intelligence artificielle
+              </h2>
+              <p>H. Gayap, M. A. Akhloufi</p>
+              <p class="venue">
+                Symposium de Recherche en Santé, RechercheNB, Moncton, Canada ·
+                <span data-en="Oral presentation">Présentation orale</span>
+              </p>
+            </div>
+          </article>
+          <article data-type="conference" data-year="2024" data-format="Presentation">
+            <div class="pub-meta">
+              <span data-en="Conference">Conférence</span>
+              <span><span data-en="October 23, 2024">23 octobre 2024</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">
+                Localisation des nodules pulmonaires à l’aide de l’apprentissage machine profonde
+              </h2>
+              <p>H. Gayap, M. A. Akhloufi</p>
+              <p class="venue">
+                Assemblée générale annuelle du Réseau canadien de recherche respiratoire, Ottawa, Canada ·
+                <span data-en="Presentation">Présentation</span>
+              </p>
+            </div>
+          </article>
+          <article data-type="workshop" data-year="2024">
+            <div class="pub-meta">
+              <span data-en="Workshop">Atelier</span>
+              <span><span data-en="October 9–11, 2024">9–11 octobre 2024</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">
+                Introduction à l’intelligence artificielle: principes fondamentaux de l’apprentissage
+                automatique
+              </h2>
+              <p>H. Gayap</p>
+              <p class="venue">
+                ACENET, Moncton, Canada ·
+                <span data-en="Instructor">Formateur</span>
+              </p>
+            </div>
+          </article>
+          <article data-type="conference" data-year="2024" data-format="Oral Presentation">
+            <div class="pub-meta">
+              <span data-en="Conference">Conférence</span>
+              <span><span data-en="September 19, 2024">19 septembre 2024</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">
+                Détection de maladie respiratoire en temps réel à l’aide de l’intelligence artificielle
+              </h2>
+              <p>H. Gayap, M. A. Akhloufi</p>
+              <p class="venue">
+                NB MedTech Summit, MedTech, Moncton, Canada ·
+                <span data-en="Oral presentation">Présentation orale</span>
+              </p>
+            </div>
+          </article>
+          <article data-type="workshop" data-year="2024">
+            <div class="pub-meta">
+              <span data-en="Workshop">Atelier</span>
+              <span><span data-en="August 13, 2024">13 août 2024</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">
+                Importance de l’utilisation des données synthétiques en biologie par l’intelligence artificielle
+              </h2>
+              <p>H. Gayap</p>
+              <p class="venue">IARC, Centre de Médecine de Précision du NB, Moncton, Canada</p>
+            </div>
+          </article>
+          <article data-type="workshop" data-year="2024">
+            <div class="pub-meta">
+              <span data-en="Workshop">Atelier</span>
+              <span><span data-en="April 9, 2024">9 avril 2024</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">
+                Classification efficace des images par les Réseaux de Neurones Convolutifs à l’aide des cartes
+                graphiques NVIDIA et Apple
+              </h2>
+              <p>H. Gayap</p>
+              <p class="venue">Université de Moncton, Moncton, Canada</p>
+            </div>
+          </article>
+          <article data-type="conference" data-year="2024" data-format="Presentation">
+            <div class="pub-meta">
+              <span data-en="Conference">Conférence</span>
+              <span><span data-en="March 22, 2024">22 mars 2024</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">
+                Segmentation des nodules de cancer du poumon à l’aide de modèles d’apprentissage profond de
+                pointe
+              </h2>
+              <p>H. Gayap, M. A. Akhloufi</p>
+              <p class="venue">
+                Colloques pour jeunes chercheurs (CJCC), Moncton, Canada ·
+                <span data-en="Presentation">Présentation</span>
+              </p>
+            </div>
+          </article>
+          <article data-type="journal" data-year="2024">
+            <div class="pub-meta">
+              <span data-en="Journal article">Article</span>
+              <span>2024</span>
+            </div>
+            <div>
+              <h2 lang="en">
+                <a href="https://doi.org/10.3390/biomedinformatics4010015" target="_blank" rel="noopener">
+                  Deep Machine Learning for Medical Diagnosis, Application to Lung Cancer Detection: A Review
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#diagonal"></use></svg>
+                </a>
+              </h2>
+              <p>Hadrien T. Gayap, Moulay A. Akhloufi</p>
+              <p class="venue">BioMedInformatics, 4(1), 236–284</p>
+            </div>
+          </article>
+          <article data-type="workshop" data-year="2023">
+            <div class="pub-meta">
+              <span data-en="Workshop">Atelier</span>
+              <span><span data-en="December 8, 2023">8 décembre 2023</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">De Yolov1 et au-delà: un aperçu de l’évolution des architectures Yolo</h2>
+              <p>H. Gayap</p>
+              <p class="venue">Université de Moncton, Moncton, Canada</p>
+            </div>
+          </article>
+          <article data-type="workshop" data-year="2023">
+            <div class="pub-meta">
+              <span data-en="Workshop">Atelier</span>
+              <span><span data-en="December 8, 2023">8 décembre 2023</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">
+                Apprentissage profond pour la détection des crises d’épilepsie à l’aide de l’EEG
+              </h2>
+              <p>H. Gayap</p>
+              <p class="venue">Université de Moncton, Moncton, Canada</p>
+            </div>
+          </article>
+          <article data-type="workshop" data-year="2023">
+            <div class="pub-meta">
+              <span data-en="Workshop">Atelier</span>
+              <span><span data-en="November 22, 2023">22 novembre 2023</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">Éthique pour l’IA dans les soins de santé, défis et enjeux</h2>
+              <p>H. Gayap</p>
+              <p class="venue">Université de Moncton, Moncton, Canada</p>
+            </div>
+          </article>
+          <article data-type="workshop" data-year="2023">
+            <div class="pub-meta">
+              <span data-en="Workshop">Atelier</span>
+              <span><span data-en="November 22, 2023">22 novembre 2023</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">Apprentissage automatique causal: principes et défis</h2>
+              <p>H. Gayap</p>
+              <p class="venue">Université de Moncton, Moncton, Canada</p>
+            </div>
+          </article>
+          <article data-type="conference" data-year="2023" data-format="Presentation">
+            <div class="pub-meta">
+              <span data-en="Conference">Conférence</span>
+              <span><span data-en="November 18, 2023">18 novembre 2023</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">
+                Intégration du séquençage du génome entier à faible profondeur et de la transcriptomique pour la
+                caractérisation moléculaire de la leucémie lymphoïde chronique (LLC)
+              </h2>
+              <p>H. Gayap, Eric Allain, et al.</p>
+              <p class="venue">
+                Conférence de Recherche Nouveau-Brunswick, St John, Canada ·
+                <span data-en="Presentation">Présentation</span>
+              </p>
+            </div>
+          </article>
+          <article data-type="conference" data-year="2023" data-format="Presentation">
+            <div class="pub-meta">
+              <span data-en="Conference">Conférence</span>
+              <span><span data-en="November 13, 2023">13 novembre 2023</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">
+                Intégration du séquençage du génome entier à faible profondeur et de la transcriptomique pour la
+                caractérisation moléculaire de la leucémie lymphoïde chronique (LLC)
+              </h2>
+              <p>H. Gayap, Eric Allain, et al.</p>
+              <p class="venue">
+                Conférence canadienne sur la recherche sur le cancer, Halifax, Canada ·
+                <span data-en="Presentation">Présentation</span>
+              </p>
+            </div>
+          </article>
+          <article data-type="conference" data-year="2023" data-format="Presentation">
+            <div class="pub-meta">
+              <span data-en="Conference">Conférence</span>
+              <span><span data-en="October 17, 2023">17 octobre 2023</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">
+                Segmentation des nodules de cancer du poumon à l’aide d’approches récentes d’apprentissage
+                profond
+              </h2>
+              <p>H. Gayap, M. A. Akhloufi</p>
+              <p class="venue">
+                Assemblée générale annuelle du Réseau canadien de recherche respiratoire, Ottawa, Canada ·
+                <span data-en="Presentation">Présentation</span>
+              </p>
+            </div>
+          </article>
+          <article data-type="workshop" data-year="2023">
+            <div class="pub-meta">
+              <span data-en="Workshop">Atelier</span>
+              <span><span data-en="April 7, 2023">7 avril 2023</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">L’intelligence artificielle pour l’Internet des objets</h2>
+              <p>H. Gayap</p>
+              <p class="venue">Collège Communautaire du Nouveau-Brunswick, Dieppe, Canada</p>
+            </div>
+          </article>
+          <article data-type="workshop" data-year="2023">
+            <div class="pub-meta">
+              <span data-en="Workshop">Atelier</span>
+              <span><span data-en="March 1, 2023">1 mars 2023</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">L’intelligence artificielle et l’état de l’art en cybersécurité</h2>
+              <p>H. Gayap</p>
+              <p class="venue">Collège Communautaire du Nouveau-Brunswick, Dieppe, Canada</p>
+            </div>
+          </article>
+          <article data-type="workshop" data-year="2022">
+            <div class="pub-meta">
+              <span data-en="Workshop">Atelier</span>
+              <span><span data-en="December 2, 2022">2 décembre 2022</span></span>
+            </div>
+            <div>
+              <h2 lang="fr">
+                Segmentation des nodules pour le cancer du poumon à l’aide de l’apprentissage profond
+              </h2>
+              <p>H. Gayap</p>
+              <p class="venue">Université de Moncton, Moncton, Canada</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <span>© 2026 Hadrien Gayap</span>
+        <a class="email" href="mailto:gthadrien111@gmail.com">gthadrien111@gmail.com</a>
+        <div class="socials">
+          <a href="https://github.com/gth-ai" aria-label="GitHub">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/hadriengayap/" aria-label="LinkedIn">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#linkedin"></use></svg>
+          </a>
+        </div>
+        <a class="to-top" href="#main" aria-label="Revenir en haut" data-en-label="Back to top">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#up"></use></svg>
+        </a>
+      </div>
+    </footer>
+  </body>
 </html>
