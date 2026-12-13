@@ -114,13 +114,15 @@ function initPublications() {
 function initContact() {
   const form = document.querySelector('#contact-form');
   if (!form) return;
+  const recipient = document.querySelector('#contact .email').href;
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const fields = new FormData(form);
     const body = fields.get('message') + '\r\n\r\n' + fields.get('name') + '\r\n' + fields.get('email');
     const subject = encodeURIComponent(fields.get('subject'));
-    window.location.href = form.action + '?subject=' + subject + '&body=' + encodeURIComponent(body);
+    window.location.href = recipient + '?subject=' + subject + '&body=' + encodeURIComponent(body);
   });
+  form.hidden = false;
 }
 
 // A static field of points behind the portrait, drawn only when its size changes.
